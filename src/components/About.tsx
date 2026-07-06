@@ -30,10 +30,6 @@ export default function About() {
           <p className="text-base leading-relaxed text-muted">{bio}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-sm text-muted">
-              <span>📍</span>
-              {location}
-            </span>
             {available && (
               <span className="flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-4 py-1.5 text-sm text-accent">
                 <span className="relative flex h-2 w-2">
@@ -104,9 +100,7 @@ export default function About() {
 
           {/* Personal quote */}
           {quote && (
-            <p className="mt-5 text-sm leading-relaxed text-subtle">
-              {quote}
-            </p>
+            <p className="mt-5 text-sm leading-relaxed text-subtle">{quote}</p>
           )}
         </div>
       </FadeIn>
@@ -127,15 +121,24 @@ export default function About() {
                   className="rounded-2xl border border-line bg-card p-6 flex flex-col gap-4"
                 >
                   <div className="relative">
-                    <span className="absolute -top-2 -left-1 text-6xl leading-none text-accent/20 font-serif select-none">&ldquo;</span>
+                    <span className="absolute -top-2 -left-1 text-6xl leading-none text-accent/20 font-serif select-none">
+                      &ldquo;
+                    </span>
                     <div className="pt-6 flex flex-col gap-3">
-                      {(Array.isArray(ref.text) ? ref.text : [ref.text]).map((paragraph, j) => (
-                        <p key={j} className="text-base italic leading-relaxed text-muted">
-                          {paragraph}
-                        </p>
-                      ))}
+                      {(Array.isArray(ref.text) ? ref.text : [ref.text]).map(
+                        (paragraph, j) => (
+                          <p
+                            key={j}
+                            className="text-base italic leading-relaxed text-muted"
+                          >
+                            {paragraph}
+                          </p>
+                        ),
+                      )}
                     </div>
-                    <span className="float-right text-6xl leading-none text-accent/20 font-serif select-none">&rdquo;</span>
+                    <span className="float-right text-6xl leading-none text-accent/20 font-serif select-none">
+                      &rdquo;
+                    </span>
                   </div>
                   <div className="mt-auto flex items-center gap-3">
                     {ref.avatar ? (
@@ -152,7 +155,9 @@ export default function About() {
                       </div>
                     )}
                     <div>
-                      <p className="text-sm font-semibold text-primary">{ref.name}</p>
+                      <p className="text-sm font-semibold text-primary">
+                        {ref.name}
+                      </p>
                       <p className="text-xs text-subtle">
                         {ref.role} · {ref.company}
                       </p>

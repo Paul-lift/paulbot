@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ShaderAnimation } from "@/components/ui/shader-animation";
+import { BlackHole } from "@/components/ui/black-hole/BlackHole";
 
 interface BlackHoleHeaderProps {
   children: React.ReactNode;
@@ -13,20 +13,20 @@ export function BlackHoleHeader({ children }: BlackHoleHeaderProps) {
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black">
-      {/* Shader background — fades out on scroll */}
+      {/* Black hole background — fades out on scroll */}
       <motion.div
         style={{ opacity: shaderOpacity }}
         className="pointer-events-none absolute inset-0"
       >
-        <ShaderAnimation tint={[0.1, 0.3, 1.0]} />
+        <BlackHole center={[0.45, 0.3]} className="h-full w-full" />
       </motion.div>
 
-      {/* Overlay: darkens center for text legibility, keeps edges vibrant */}
+      {/* Overlay: darkens left half for text legibility, keeps the black hole vibrant */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 80% 70% at 35% 50%, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%)",
+            "linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.55) 30%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 75%)",
         }}
       />
 
